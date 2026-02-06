@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資金媒合申請｜快速審核</title>
+
+<style>
+:root{
+  --primary:#2563eb;
+  --primary-soft:#e0e7ff;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+body{
+  background:linear-gradient(180deg,#eef2ff,#f8fafc);
+  color:var(--text);
+}
+.page{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.page.active{display:flex;}
+.card{
+  width:100%;
+  max-width:560px;
+  background:var(--card);
+  border-radius:28px;
+  padding:36px;
+  box-shadow:0 30px 70px rgba(0,0,0,.12);
+}
+h1{
+  font-size:28px;
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+p{
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:22px;
+}
+.progress{
+  display:flex;
+  gap:6px;
+  margin-bottom:22px;
+}
+.dot{
+  flex:1;
+  height:6px;
+  border-radius:99px;
+  background:#e5e7eb;
+}
+.dot.active{background:var(--primary);}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.option{
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px 14px;
+  text-align:center;
+  cursor:pointer;
+  background:#f9fafb;
+  transition:.25s;
+}
+.option:hover{
+  border-color:var(--primary);
+  background:#eef2ff;
+}
+.option.active{
+  border-color:var(--primary);
+  background:var(--primary-soft);
+}
+.option strong{
+  font-size:20px;
+  display:block;
+}
+.option span{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:6px;
+  display:block;
+}
+select,input{
+  width:100%;
+  padding:16px 18px;
+  font-size:16px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  margin-bottom:16px;
+  background:#fff;
+}
+select{
+  appearance:none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #64748b 50%),
+    linear-gradient(135deg, #64748b 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 22px,
+    calc(100% - 16px) 22px;
+  background-size:6px 6px;
+  background-repeat:no-repeat;
+}
+button{
+  width:100%;
+  padding:16px;
+  font-size:17px;
+  border-radius:20px;
+  border:none;
+  background:linear-gradient(90deg,var(--primary),#60a5fa);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+}
+.footer{
+  font-size:11px;
+  color:#94a3b8;
+  text-align:center;
+  margin-top:12px;
+}
+.check{
+  font-size:56px;
+  color:#22c55e;
+  text-align:center;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="page active" id="s1">
+  <div class="card">
+    <h1>資金需求快速媒合</h1>
+    <p>線上填寫資料，最快當日即可取得審核回覆。</p>
+    <button onclick="go(2)">開始申請</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="page" id="s2">
+  <div class="card">
+    <div class="progress">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <h1>申請金額</h1>
+    <p>請選擇本次資金用途與需求金額</p>
+    <div class="grid">
+      <div class="option" onclick="selectAmount(this,'10000')">
+        <strong>10,000</strong><span>短期週轉</span>
+      </div>
+      <div class="option" onclick="selectAmount(this,'30000')">
+        <strong>30,000</strong><span>生活支出</span>
+      </div>
+      <div class="option" onclick="selectAmount(this,'50000')">
+        <strong>50,000</strong><span>信用整合</span>
+      </div>
+      <div class="option" onclick="selectAmount(this,'100000')">
+        <strong>100,000</strong><span>資金整合</span>
+      </div>
+    </div>
+    <button onclick="go(3)">下一步</button>
+  </div>
+</div>
+
+<!-- STEP 3：工作狀況（精緻版） -->
+<div class="page" id="s3">
+  <div class="card">
+    <div class="progress">
+      <div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <h1>工作狀況</h1>
+
+    <select onchange="data.job=this.value">
+      <option value="">請選擇工作職位</option>
+      <option>上班族</option>
+      <option>服務業</option>
+      <option>技術人員</option>
+      <option>自由接案</option>
+      <option>自營商</option>
+      <option>臨時工</option>
+      <option>其他</option>
+    </select>
+
+    <select onchange="data.salary=this.value">
+      <option value="">請選擇月薪資</option>
+      <option>30,000 以下</option>
+      <option>30,001 – 40,000</option>
+      <option>40,001 – 50,000</option>
+      <option>50,001 – 70,000</option>
+      <option>70,001 – 100,000</option>
+      <option>100,000 以上</option>
+    </select>
+
+    <select onchange="data.location=this.value">
+      <option value="">請選擇工作地點（縣市）</option>
+      <option>台北市</option><option>新北市</option><option>桃園市</option>
+      <option>台中市</option><option>台南市</option><option>高雄市</option>
+      <option>基隆市</option><option>新竹市</option><option>新竹縣</option>
+      <option>苗栗縣</option><option>彰化縣</option><option>南投縣</option>
+      <option>雲林縣</option><option>嘉義市</option><option>嘉義縣</option>
+      <option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option>
+      <option>台東縣</option><option>澎湖縣</option><option>金門縣</option>
+      <option>連江縣</option>
+    </select>
+
+    <button onclick="go(4)">下一步</button>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="page" id="s4">
+  <div class="card">
+    <div class="progress">
+      <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <h1>負債狀況</h1>
+    <div class="grid">
+      <div class="option" onclick="toggle(this,'bank')">銀行貸款</div>
+      <div class="option" onclick="toggle(this,'pawn')">當鋪借款</div>
+      <div class="option" onclick="toggle(this,'private')">民間借款</div>
+      <div class="option" onclick="toggle(this,'none')">以上皆無</div>
+    </div>
+    <button onclick="go(5)">下一步</button>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="page" id="s5">
+  <div class="card">
+    <div class="progress">
+      <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+    </div>
+    <h1>聯絡資料</h1>
+    <input placeholder="姓名">
+    <input placeholder="手機號碼">
+    <button onclick="submitForm()">送出申請</button>
+    <div class="footer">送出即表示同意資料使用與聯絡</div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="page" id="success">
+  <div class="card">
+    <div class="check">✔</div>
+    <h1>申請完成</h1>
+    <p>您的資料已成功送出，專員將儘速與您聯絡。</p>
+  </div>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzDOjHU6QLSkrfwuE-Pv15odek4LhJN3fX0f6BMdkp3wuaORfvuXN2rmJNlQ7PcIV31/exec";
+
+const data = {};
+
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('s'+n)?.classList.add('active');
+}
+
+function selectAmount(el,v){
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+  data.amount = v;
+}
+
+function toggle(el,k){
+  el.classList.toggle('active');
+  data[k] = el.classList.contains('active');
+}
+
+function submitForm(){
+  // 取得姓名與手機
+  const inputs = document.querySelectorAll('#s5 input');
+  data.name = inputs[0].value;
+  data.phone = inputs[1].value;
+
+  // 👉 核心：送到 Google Apps Script
+  fetch(GAS_URL, {
+    method: "POST",
+    mode: "no-cors",   // ★ 很重要，不然会被浏览器挡
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  // 成功页（不等回传，直接显示）
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('success').classList.add('active');
+}
+</script>
+
+</body>
+</html>
